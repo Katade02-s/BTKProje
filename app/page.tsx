@@ -9,8 +9,7 @@ const courses = [
     title: "Airsoft Temel Güvenlik",
     description:
       "Gözlük, şarjör, koruma ve sahada uyulması gereken temel kurallar.",
-    image:
-      "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=800&q=80",
+    image: "/images/safety.jpg",
     imageAlt: "Güvenlik ekipmanı",
     tag: "Zorunlu Eğitim",
     featured: true,
@@ -21,8 +20,7 @@ const courses = [
     title: "Temel Takım Hareketleri",
     description:
       "İletişim, formasyon ve görev paylaşımıyla sahada koordinasyon.",
-    image:
-      "https://images.unsplash.com/photo-1520895954566-3cb2c3e10dd1?auto=format&fit=crop&w=800&q=80",
+    image: "/images/team.jpg",
     imageAlt: "Takım çalışması",
     tag: "Takım",
     featured: false,
@@ -32,8 +30,7 @@ const courses = [
     duration: "25 dk",
     title: "Replicanı Nasıl Korursun?",
     description: "Temizlik, depolama ve düzenli bakım için pratik ipuçları.",
-    image:
-      "https://images.unsplash.com/photo-1530134336278-e1a4fcb0fe1b?auto=format&fit=crop&w=800&q=80",
+    image: "/images/maintenance.jpg",
     imageAlt: "Ekipman bakımı",
     tag: "Bakım",
     featured: false,
@@ -44,8 +41,7 @@ const products = [
   {
     category: "tüfek",
     condition: "Çok İyi",
-    image:
-      "https://images.unsplash.com/photo-1595590424283-b8f17842773f?auto=format&fit=crop&w=700&q=80",
+    image: "/images/rifle.jpg",
     imageAlt: "Siyah airsoft tüfek",
     title: "AEG Karabina Kit",
     location: "Ankara · 2 saat önce",
@@ -54,8 +50,7 @@ const products = [
   {
     category: "giyim",
     condition: "Az Kullanılmış",
-    image:
-      "https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=700&q=80",
+    image: "/images/shirt.jpg",
     imageAlt: "Taktik üniforma",
     title: "Taktik Combat Gömlek",
     location: "İstanbul · Dün",
@@ -64,8 +59,7 @@ const products = [
   {
     category: "aksesuar",
     condition: "Sıfır Gibi",
-    image:
-      "https://images.unsplash.com/photo-1595855759920-86582396756a?auto=format&fit=crop&w=700&q=80",
+    image: "/images/glasses.jpg",
     imageAlt: "Taktik gözlük",
     title: "Balistik Gözlük",
     location: "İzmir · 1 gün önce",
@@ -74,8 +68,7 @@ const products = [
   {
     category: "tüfek",
     condition: "İyi",
-    image:
-      "https://images.unsplash.com/photo-1587825140708-dfaf72ae4b04?auto=format&fit=crop&w=700&q=80",
+    image: "/images/hpa.jpg",
     imageAlt: "Airsoft ekipmanı",
     title: "HPA Sistemli Replicator",
     location: "Bursa · 3 saat önce",
@@ -247,7 +240,7 @@ export default function HomePage() {
             <div className="hero-visual" aria-label="Airsoft sahası görseli">
               <div className="visual-frame">
                 <img
-                  src="https://images.unsplash.com/photo-1544967860-1f0e7d94c75f?auto=format&fit=crop&w=1100&q=85"
+                  src="/images/hero.jpg"
                   alt="Ormanlık bir ortamda taktik ekipmanlı oyuncular"
                 />
                 <div className="status-card">
