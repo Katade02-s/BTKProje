@@ -78,6 +78,8 @@ const products = [
 
 const categories = ["all", "tüfek", "giyim", "aksesuar"] as const;
 type Category = (typeof categories)[number];
+type ChatRole = "user" | "assistant";
+type ChatMessage = { role: ChatRole; content: string };
 
 export default function HomePage() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -86,6 +88,16 @@ export default function HomePage() {
   const [favorites, setFavorites] = useState<Record<string, boolean>>({});
   const [toastMessage, setToastMessage] = useState("");
   const [selectedProduct, setSelectedProduct] = useState("");
+  const [chatOpen, setChatOpen] = useState(false);
+  const [chatInput, setChatInput] = useState("");
+  const [chatLoading, setChatLoading] = useState(false);
+  const [chatMessages, setChatMessages] = useState<ChatMessage[]>([
+    {
+      role: "assistant",
+      content: "Merhaba! Güvenlik, ekipman veya airsoft hakkında sorunu sorabilirsin.",
+    },
+  ]);
+  const chatMessagesRef = useRef<HTMLDivElement>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const messageFormRef = useRef<HTMLFormElement>(null);
   const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -117,6 +129,13 @@ export default function HomePage() {
     };
   }, []);
 
+  useEffect(() => {
+    chatMessagesRef.current?.scrollTo({
+      top: chatMessagesRef.current.scrollHeight,
+      behavior: "smooth",
+    });
+  }, [chatMessages, chatLoading]);
+
   const toggleFavorite = (id: string) => {
     const isFavorite = !favorites[id];
     setFavorites((current) => ({ ...current, [id]: isFavorite }));
@@ -143,6 +162,54 @@ export default function HomePage() {
     event.preventDefault();
     event.currentTarget.reset();
     showToast("Topluluk haberlerine kayıt oldunuz");
+  };
+
+  const submitChat = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const message = chatInput.trim();
+    if (!message || chatLoading) return;
+
+    const nextMessages: ChatMessage[] = [
+      ...chatMessages,
+      { role: "user", content: message },
+    ];
+    setChatMessages(nextMessages);
+    setChatInput("");
+    setChatLoading(true);
+
+    try {
+      const response = await fetch("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ messages: nextMessages }),
+      });
+      const data = (await response.json()) as {
+        success: boolean;
+        message: string;
+      };
+
+      if (!response.ok || !data.success) {
+        throw new Error(data.message || "Sohbet cevabı alınamadı.");
+      }
+
+      setChatMessages((current) => [
+        ...current,
+        { role: "assistant", content: data.message },
+      ]);
+    } catch (error) {
+      setChatMessages((current) => [
+        ...current,
+        {
+          role: "assistant",
+          content:
+            error instanceof Error
+              ? error.message
+              : "Şu anda sohbet botuna bağlanılamadı.",
+        },
+      ]);
+    } finally {
+      setChatLoading(false);
+    }
   };
 
   return (
@@ -462,6 +529,68 @@ export default function HomePage() {
       <div className={`toast${toastMessage ? " show" : ""}`} role="status" aria-live="polite">
         {toastMessage}
       </div>
+
+      <aside className={`chat-widget${chatOpen ? " open" : ""}`} aria-label="CEVZÂ kitaplık sohbet botu">
+        {chatOpen && (
+          <div className="chat-panel">
+            <header className="chat-header">
+              <div>
+                <span className="chat-status" />
+                <strong>CEVZÂ Kitaplık</strong>
+              </div>
+              <button
+                type="button"
+                aria-label="Sohbeti kapat"
+                onClick={() => setChatOpen(false)}
+              >
+                ×
+              </button>
+            </header>
+            <div className="chat-messages" ref={chatMessagesRef} aria-live="polite">
+              {chatMessages.map((message, index) => (
+                <div
+                  className={`chat-message ${message.role}`}
+                  key={`${message.role}-${index}`}
+                >
+                  {message.content}
+                </div>
+              ))}
+              {chatLoading && (
+                <div className="chat-message assistant chat-loading">
+                  <span />
+                  <span />
+                  <span />
+                </div>
+              )}
+            </div>
+            <form className="chat-form" onSubmit={submitChat}>
+              <label className="sr-only" htmlFor="chat-message">
+                Sohbet mesajı
+              </label>
+              <input
+                id="chat-message"
+                value={chatInput}
+                onChange={(event) => setChatInput(event.target.value)}
+                placeholder="Sorunu yaz..."
+                maxLength={1000}
+                disabled={chatLoading}
+              />
+              <button type="submit" disabled={chatLoading || !chatInput.trim()}>
+                Gönder
+              </button>
+            </form>
+          </div>
+        )}
+        <button
+          className="chat-launcher"
+          type="button"
+          aria-label={chatOpen ? "Sohbeti kapat" : "Kitaplık sohbet botunu aç"}
+          aria-expanded={chatOpen}
+          onClick={() => setChatOpen((open) => !open)}
+        >
+          <span>?</span>
+        </button>
+      </aside>
 
       <dialog
         className="contact-dialog"
