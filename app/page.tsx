@@ -149,10 +149,10 @@ export default function HomePage() {
     <>
       <header className="site-header" id="top">
         <div className="container nav-wrap">
-          <a className="brand" href="#top" aria-label="AEGIS ana sayfa">
-            <span className="brand-mark">A</span>
+          <a className="brand" href="#top" aria-label="CEVZÂ ana sayfa">
+            <span className="brand-mark">Â</span>
             <span>
-              <strong>AEGIS</strong>
+              <strong>CEVZÂ</strong>
               <small>AIRSOFT COMMUNITY</small>
             </span>
           </a>
@@ -416,9 +416,9 @@ export default function HomePage() {
         <div className="container footer-grid">
           <div className="footer-brand">
             <a className="brand" href="#top">
-              <span className="brand-mark">A</span>
+              <span className="brand-mark">Â</span>
               <span>
-                <strong>AEGIS</strong>
+                <strong>CEVZÂ</strong>
                 <small>AIRSOFT COMMUNITY</small>
               </span>
             </a>
@@ -452,7 +452,7 @@ export default function HomePage() {
           </div>
         </div>
         <div className="container footer-bottom">
-          <span>© 2026 AEGIS Community</span>
+          <span>© 2026 CEVZÂ Community</span>
           <span>
             <a href="#">Gizlilik</a> · <a href="#">Kullanım Şartları</a>
           </span>

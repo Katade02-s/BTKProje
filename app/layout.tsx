@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "../style.css";
 
 export const metadata: Metadata = {
-  title: "AEGIS | Airsoft Topluluğu",
+  title: "CEVZÂ | Airsoft Topluluğu",
   description:
     "Airsoft tutkunları için güvenli oyun bilgileri, eğitimler ve ikinci el ilanları.",
 };
